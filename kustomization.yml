@@ -1,0 +1,19 @@
+
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: devopstia
+resources:
+- namespace.yml
+- backend/deploy.yml
+- frontend/deploy.yml
+- backend/service.yml
+- frontend/service.yml
+  
+
+images:
+- name: 471112662456.dkr.ecr.us-east-1.amazonaws.com/devopstia/ecommerce-backend
+  newName: 471112662456.dkr.ecr.us-east-1.amazonaws.com/devopstia/ecommerce-backend
+  newTag: latest
+- name: 471112662456.dkr.ecr.us-east-1.amazonaws.com/devopstia/ecommerce-frontend
+  newName: 471112662456.dkr.ecr.us-east-1.amazonaws.com/devopstia/ecommerce-frontend
+  newTag: latest
